@@ -1,0 +1,63 @@
+<style>
+.products-wrapper{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.product-card{
+    display:inline-block;
+    width:260px;
+    background:#fff;
+    padding:20px;
+    margin:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+.product-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.price{
+    color:#1e88e5;
+    font-weight:bold;
+    margin-top:10px;
+}
+</style>
+
+<div class="products-wrapper">
+
+    <h2 style="margin-bottom:40px;">منتجاتنا</h2>
+
+    {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.images.first %}
+                <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h4>{{ product.name }}</h4>
+
+            <p>{{ product.description|truncatewords:10 }}</p>
+
+            <div class="price">
+                {{ product.price }} ريال
+            </div>
+
+        </div>
+
+    {% empty %}
+        <p>لا توجد منتجات حالياً</p>
+    {% endfor %}
+
+</div>

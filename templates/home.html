@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرئيسية</title>
+
+<style>
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:#f5f7fb;
+}
+.hero h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+.hero p{
+    font-size:18px;
+    color:#555;
+}
+.section{
+    padding:50px;
+    text-align:center;
+}
+.card{
+    display:inline-block;
+    width:260px;
+    background:white;
+    padding:25px;
+    margin:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="hero">
+    <h1>الاستشارات المهنية والإدارية والمتجر المتكامل</h1>
+    <p>نقدم خدمات استشارية احترافية بالإضافة إلى متجر متنوع يلبي احتياجاتك</p>
+</div>
+
+<div class="section">
+    <div class="card">
+        <h3>استشارات مهنية</h3>
+        <p>تطوير المسار الوظيفي والتخطيط المهني</p>
+    </div>
+
+    <div class="card">
+        <h3>استشارات إدارية</h3>
+        <p>تحسين الأداء الإداري وبناء الأنظمة</p>
+    </div>
+
+    <div class="card">
+        <h3>المتجر</h3>
+        <p>منتجات متنوعة رقمية ومادية</p>
+    </div>
+</div>
+
+<!-- استدعاء قالب المنتجات تحت البنر -->
+{% include 'catalog-t/catalog_page.html' %}
+
+{% include 'footer.html' %}
+
+</body>
+</html>

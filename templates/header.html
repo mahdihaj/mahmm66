@@ -1,0 +1,86 @@
+<header>
+    <style>
+        body {margin:0;font-family:Tahoma, Arial;}
+        .topbar{
+            background:#0f4c81;
+            color:#fff;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .logo{
+            font-size:22px;
+            font-weight:bold;
+        }
+        .menu{
+            display:flex;
+            align-items:center;
+        }
+        .menu a{
+            color:#fff;
+            text-decoration:none;
+            margin-left:20px;
+            font-size:16px;
+        }
+        .menu a:hover{
+            text-decoration:underline;
+        }
+        .auth-section{
+            display:flex;
+            align-items:center;
+            margin-right:20px;
+        }
+        .auth-buttons a, .logout-btn{
+            background:#ffffff;
+            color:#0f4c81;
+            padding:8px 14px;
+            border-radius:5px;
+            margin-left:10px;
+            font-size:14px;
+            text-decoration:none;
+            font-weight:bold;
+            border:none;
+            cursor:pointer;
+        }
+        .auth-buttons a:hover, .logout-btn:hover{
+            background:#e6e6e6;
+        }
+        .welcome-text{
+            margin-left:15px;
+            font-weight:bold;
+        }
+    </style>
+
+    <div class="topbar">
+        <div class="logo">منصة الاستشارات والمتجر</div>
+
+        <div class="menu">
+            <a href="/">الرئيسية</a>
+            <a href="#">الاستشارات</a>
+            <a href="#">المتجر</a>
+            <a href="#">تواصل معنا</a>
+
+            <div class="auth-section">
+                {% if user.is_authenticated %}
+                    <span class="welcome-text">
+                        مرحبًا يا {{ user.username }}
+                    </span>
+
+                    <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">
+                            تسجيل خروج
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="auth-buttons">
+                        <a href="{% url 'accounts:register' %}">إنشاء حساب</a>
+                        <a href="{% url 'accounts:login' %}">تسجيل دخول</a>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</header>
